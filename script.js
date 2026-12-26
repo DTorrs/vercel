@@ -57,15 +57,20 @@
 
     /* ---------- Sección activa en el nav ---------- */
     const navMap = new Map($$('a', links).map(a => [a.getAttribute('href').slice(1), a]));
-    const sectionObs = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-            if (!e.isIntersecting) return;
-            navMap.forEach(a => a.classList.remove('active'));
-            const a = navMap.get(e.target.id);
-            if (a) a.classList.add('active');
-        });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    $$('main section[id]').forEach(s => sectionObs.observe(s));
+    const navSections = $$('main section[id]');
+    function updateActiveNav() {
+        const h = document.documentElement;
+        const atBottom = h.scrollTop + h.clientHeight >= h.scrollHeight - 4;
+        let current = null;
+        if (atBottom) current = navSections[navSections.length - 1];
+        else navSections.forEach(sec => { if (sec.getBoundingClientRect().top <= h.clientHeight * 0.4) current = sec; });
+        navMap.forEach(a => a.classList.remove('active'));
+        const a = current && navMap.get(current.id);
+        if (a) a.classList.add('active');
+    }
+    addEventListener('scroll', updateActiveNav, { passive: true });
+    addEventListener('resize', updateActiveNav);
+    updateActiveNav();
 
     /* ---------- Aparición al hacer scroll ---------- */
     const revealObs = new IntersectionObserver(entries => {
