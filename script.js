@@ -1,315 +1,249 @@
-// Cursor personalizado
-const cursor = document.getElementById('cursor');
-const hoverElements = document.querySelectorAll('.hover-glow, .tech-item, .experience-item, .project-link');
+(() => {
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const root = document.documentElement;
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.addEventListener('mousemove', (e) => {
-    requestAnimationFrame(() => {
-        cursor.style.left = e.clientX - 20 + 'px';
-        cursor.style.top = e.clientY - 13 + 'px';
-    });
-});
+    /* ---------- Idioma ---------- */
+    let lang = localStorage.getItem('lang') || 'es';
+    const t = (es, en) => (lang === 'es' ? es : en);
 
-hoverElements.forEach(element => {
-    element.addEventListener('mouseenter', () => {
-        cursor.classList.add('hover');
-    });
-    
-    element.addEventListener('mouseleave', () => {
-        cursor.classList.remove('hover');
-    });
-});
+    $$('[data-en]').forEach(el => { el.dataset.es = el.innerHTML; });
 
-// Generar Neural Network con código flotante
-function createNeuralNetwork() {
-    const neural = document.getElementById('neural');
-    const codeKeywords = [
-        'function', 'const', 'let', 'var', 'if', 'else', 'for', 'while', 'return', 
-        'class', 'import', 'export', 'async', 'await', 'try', 'catch', 'React',
-        'Node.js', 'JavaScript', 'TypeScript', 'Python', 'Flutter', 'MySQL',
-        'API', 'JSON', 'HTML', 'CSS', 'JWT', 'HTTP', 'HTTPS', 'Git', 'npm',
-        'express', 'mongoose', 'axios', 'redux', 'useState', 'useEffect',
-        'component', 'props', 'state', 'render', 'map', 'filter', 'reduce'
-    ];
-    
-    // Crear nodos neurales
-    function createNodes() {
-        const nodeCount = 15;
-        const nodes = [];
-        
-        for (let i = 0; i < nodeCount; i++) {
-            const node = document.createElement('div');
-            node.className = 'neural-node';
-            
-            const x = Math.random() * window.innerWidth;
-            const y = Math.random() * window.innerHeight;
-            
-            node.style.left = x + 'px';
-            node.style.top = y + 'px';
-            
-            // Variaciones de color
-            const colors = ['#4a90e2', '#5ba0f2', '#7db3f0', '#2d7dd2'];
-            const color = colors[Math.floor(Math.random() * colors.length)];
-            node.style.background = color;
-            node.style.boxShadow = `0 0 10px ${color}`;
-            
-            // Delay aleatorio para animación
-            node.style.animationDelay = Math.random() * 2 + 's';
-            
-            neural.appendChild(node);
-            nodes.push({element: node, x: x, y: y});
-        }
-        
-        return nodes;
+    function applyLang() {
+        $$('[data-en]').forEach(el => { el.innerHTML = lang === 'es' ? el.dataset.es : el.dataset.en; });
+        root.lang = lang;
+        $('#langLabel').textContent = lang === 'es' ? 'EN' : 'ES';
+        $('#langToggle').setAttribute('aria-label', t('Cambiar a inglés', 'Switch to Spanish'));
+        localStorage.setItem('lang', lang);
     }
-    
-    // Crear conexiones entre nodos
-    function createConnections(nodes) {
-        for (let i = 0; i < nodes.length; i++) {
-            for (let j = i + 1; j < nodes.length; j++) {
-                const distance = Math.sqrt(
-                    Math.pow(nodes[i].x - nodes[j].x, 2) + 
-                    Math.pow(nodes[i].y - nodes[j].y, 2)
-                );
-                
-                // Solo conectar nodos cercanos
-                if (distance < 200 && Math.random() < 0.6) {
-                    const connection = document.createElement('div');
-                    connection.className = 'neural-connection';
-                    
-                    const angle = Math.atan2(nodes[j].y - nodes[i].y, nodes[j].x - nodes[i].x);
-                    
-                    connection.style.left = nodes[i].x + 'px';
-                    connection.style.top = nodes[i].y + 'px';
-                    connection.style.width = distance + 'px';
-                    connection.style.transform = `rotate(${angle}rad)`;
-                    connection.style.animationDelay = Math.random() * 3 + 's';
-                    
-                    neural.appendChild(connection);
-                }
-            }
-        }
+    const toggleLang = () => { lang = lang === 'es' ? 'en' : 'es'; applyLang(); };
+    $('#langToggle').addEventListener('click', toggleLang);
+
+    /* ---------- Tema ---------- */
+    const themeBtn = $('#themeToggle');
+    function syncThemeIcon() {
+        const dark = root.getAttribute('data-theme') === 'dark';
+        themeBtn.innerHTML = `<i class="fa-solid fa-${dark ? 'sun' : 'moon'}"></i>`;
     }
-    
-    // Crear código flotante
-    function createFloatingCode() {
-        const code = document.createElement('div');
-        code.className = 'floating-code';
-        
-        // Posición vertical aleatoria
-        code.style.top = Math.random() * window.innerHeight + 'px';
-        
-        // Keyword aleatorio
-        const keyword = codeKeywords[Math.floor(Math.random() * codeKeywords.length)];
-        code.textContent = keyword;
-        
-        // Duración aleatoria
-        const duration = Math.random() * 4 + 6; // 6-10 segundos
-        code.style.animationDuration = duration + 's';
-        
-        // Color aleatorio
-        const colors = ['#4a90e2', '#5ba0f2', '#7db3f0', '#9fc5f8'];
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        code.style.color = color;
-        code.style.textShadow = `0 0 5px ${color}`;
-        
-        neural.appendChild(code);
-        
-        // Eliminar después de la animación
-        setTimeout(() => {
-            if (code.parentNode) {
-                code.parentNode.removeChild(code);
-            }
-        }, duration * 1000);
+    themeBtn.addEventListener('click', () => toggleTheme());
+    function toggleTheme() {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        syncThemeIcon();
     }
-    
-    // Inicializar red neural
-    const nodes = createNodes();
-    createConnections(nodes);
-    
-    // Crear código flotante continuamente
-    setInterval(() => {
-        if (Math.random() < 0.8) { // 80% probabilidad
-            createFloatingCode();
-        }
-    }, 1000);
-    
-    // Regenerar red neural periódicamente
-    setInterval(() => {
-        // Limpiar nodos y conexiones existentes
-        const existingNodes = neural.querySelectorAll('.neural-node');
-        const existingConnections = neural.querySelectorAll('.neural-connection');
-        
-        existingNodes.forEach(node => node.remove());
-        existingConnections.forEach(connection => connection.remove());
-        
-        // Crear nueva red
-        const newNodes = createNodes();
-        createConnections(newNodes);
-    }, 15000); // Cada 15 segundos
-}
+    syncThemeIcon();
 
-// Efectos de hover para secciones
-const sections = document.querySelectorAll('.section');
-sections.forEach((section, index) => {
-    section.addEventListener('mouseenter', () => {
-        section.style.transform = 'scale(1.02)';
-        section.style.transition = 'all 0.3s ease';
-    });
-    
-    section.addEventListener('mouseleave', () => {
-        section.style.transform = 'scale(1)';
-    });
-});
+    /* ---------- Menú móvil ---------- */
+    const links = $('#navLinks');
+    $('#menuToggle').addEventListener('click', () => links.classList.toggle('open'));
+    $$('a', links).forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
-// Animación de typing para el título
-function typeWriter() {
-    const title = document.querySelector('.title');
-    // El título ya está centrado por defecto, solo necesita la animación
-}
+    /* ---------- Scroll: barra de progreso + nav ---------- */
+    const progress = $('#progress');
+    const nav = $('#nav');
+    function onScroll() {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+        nav.classList.toggle('scrolled', h.scrollTop > 8);
+    }
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 
-// Efecto parallax suave
-document.addEventListener('mousemove', (e) => {
-    const mouseX = e.clientX / window.innerWidth;
-    const mouseY = e.clientY / window.innerHeight;
-    
-    const moveX = (mouseX - 0.5) * 20;
-    const moveY = (mouseY - 0.5) * 20;
-    
-    document.querySelectorAll('.floating').forEach(element => {
-        element.style.transform = `translate(${moveX}px, ${moveY}px)`;
-    });
-});
-
-// Inicializar efectos
-document.addEventListener('DOMContentLoaded', () => {
-    createNeuralNetwork();
-    typeWriter();
-    
-    // Animaciones escalonadas para las secciones
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
+    /* ---------- Sección activa en el nav ---------- */
+    const navMap = new Map($$('a', links).map(a => [a.getAttribute('href').slice(1), a]));
+    const sectionObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            navMap.forEach(a => a.classList.remove('active'));
+            const a = navMap.get(e.target.id);
+            if (a) a.classList.add('active');
         });
-    }, observerOptions);
-    
-    document.querySelectorAll('.section').forEach(section => {
-        observer.observe(section);
-    });
-});
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('main section[id]').forEach(s => sectionObs.observe(s));
 
-// Efectos de sonido hover (opcional - requiere archivos de audio)
-hoverElements.forEach(element => {
-    element.addEventListener('mouseenter', () => {
-        // Aquí podrías agregar efectos de sonido
-        element.style.filter = 'brightness(1.2)';
+    /* ---------- Aparición al hacer scroll ---------- */
+    const revealObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+        });
+    }, { threshold: 0.12 });
+    $$('.reveal').forEach((el, i) => {
+        el.style.transitionDelay = (el.closest('.skills') ? (i % 2) * 80 : 0) + 'ms';
+        revealObs.observe(el);
     });
-    
-    element.addEventListener('mouseleave', () => {
-        element.style.filter = 'brightness(1)';
-    });
-});
 
-// Animación especial para los links de proyectos
-document.querySelectorAll('.project-link').forEach(link => {
-    link.addEventListener('click', (e) => {
-        const ripple = document.createElement('span');
-        ripple.style.position = 'absolute';
-        ripple.style.borderRadius = '50%';
-        ripple.style.background = 'rgba(255,255,255,0.5)';
-        ripple.style.transform = 'scale(0)';
-        ripple.style.animation = 'ripple 0.6s linear';
-        ripple.style.left = (e.offsetX - 10) + 'px';
-        ripple.style.top = (e.offsetY - 10) + 'px';
-        ripple.style.width = ripple.style.height = '20px';
-        
-        link.style.position = 'relative';
-        link.appendChild(ripple);
-        
-        setTimeout(() => {
-            ripple.remove();
-        }, 600);
-    });
-});
-
-// Language Toggle Functionality
-let currentLanguage = 'es';
-
-const translations = {
-    es: {
-        'Información Personal': 'Información Personal',
-        'Stack Tecnológico': 'Stack Tecnológico',
-        'Experiencia Laboral': 'Experiencia Laboral',
-        'Desarrollador Full Stack • Madrid, España': 'Desarrollador Full Stack • Madrid, España',
-        'Sistema web e-commerce completo con traductor automático, sistema multimoneda que detecta IP del usuario para mostrar precios en moneda local, módulo de administración para gestión de marcas, productos, categorías, usuarios y órdenes. Integración con servicio de correos Zoho, pasarela de pagos PayPal e implementación de chatbot con inteligencia artificial.': 'Sistema web e-commerce completo con traductor automático, sistema multimoneda que detecta IP del usuario para mostrar precios en moneda local, módulo de administración para gestión de marcas, productos, categorías, usuarios y órdenes. Integración con servicio de correos Zoho, pasarela de pagos PayPal e implementación de chatbot con inteligencia artificial.',
-        'Sitio Web': 'Sitio Web',
-        'Demo': 'Demo',
-        'Desarrollador Full Stack • Medellín, Colombia': 'Desarrollador Full Stack • Medellín, Colombia',
-        'Landing page corporativa con sistema de gestión de productos por categorías, carrito de compras, formulario de contacto con validaciones, integración con WhatsApp Business y optimización completa para dispositivos móviles.': 'Landing page corporativa con sistema de gestión de productos por categorías, carrito de compras, formulario de contacto con validaciones, integración con WhatsApp Business y optimización completa para dispositivos móviles.'
-    },
-    en: {
-        'Información Personal': 'Personal Information',
-        'Stack Tecnológico': 'Technology Stack',
-        'Experiencia Laboral': 'Work Experience',
-        'Desarrollador Full Stack • Madrid, España': 'Full Stack Developer • Madrid, Spain',
-        'Sistema web e-commerce completo con traductor automático, sistema multimoneda que detecta IP del usuario para mostrar precios en moneda local, módulo de administración para gestión de marcas, productos, categorías, usuarios y órdenes. Integración con servicio de correos Zoho, pasarela de pagos PayPal e implementación de chatbot con inteligencia artificial.': 'Complete e-commerce web system with automatic translator, multi-currency system that detects user IP to show prices in local currency, administration module for managing brands, products, categories, users and orders. Integration with Zoho mail service, PayPal payment gateway and AI chatbot implementation.',
-        'Sitio Web': 'Website',
-        'Demo': 'Demo',
-        'Desarrollador Full Stack • Medellín, Colombia': 'Full Stack Developer • Medellín, Colombia',
-        'Landing page corporativa con sistema de gestión de productos por categorías, carrito de compras, formulario de contacto con validaciones, integración con WhatsApp Business y optimización completa para dispositivos móviles.': 'Corporate landing page with product management system by categories, shopping cart, contact form with validations, WhatsApp Business integration and complete optimization for mobile devices.'
+    /* ---------- Rotador de tecnologías ---------- */
+    const words = ['Java · Spring Boot', 'Angular', 'Flutter', '.NET', 'React', 'Node.js', 'SQL Server', 'PostgreSQL'];
+    const rot = $('#rotator');
+    let wi = 0;
+    if (!reduceMotion) {
+        setInterval(() => {
+            rot.classList.add('out');
+            setTimeout(() => {
+                wi = (wi + 1) % words.length;
+                rot.textContent = words[wi];
+                rot.classList.remove('out');
+            }, 300);
+        }, 2200);
     }
-};
 
-function toggleLanguage() {
-    currentLanguage = currentLanguage === 'es' ? 'en' : 'es';
-    
-    // Update language indicator
-    document.getElementById('currentLang').textContent = currentLanguage.toUpperCase();
-    
-    // Update elements with data attributes
-    document.querySelectorAll('[data-es][data-en]').forEach(element => {
-        // Special handling for phone and email fields
-        if (element.querySelector('strong')) {
-            const strongElement = element.querySelector('strong');
-            if (currentLanguage === 'es') {
-                strongElement.textContent = element.getAttribute('data-es');
-            } else {
-                strongElement.textContent = element.getAttribute('data-en');
-            }
-        } else {
-            // Regular handling for other elements
-            if (currentLanguage === 'es') {
-                element.innerHTML = element.getAttribute('data-es');
-            } else {
-                element.innerHTML = element.getAttribute('data-en');
-            }
-        }
+    /* ---------- Etiquetas de tecnología por experiencia ---------- */
+    $$('.job').forEach(job => {
+        const tags = job.dataset.tags.split(',').map(x => x.trim()).filter(Boolean);
+        $('.tags', job).innerHTML = tags.map(tg => `<span class="tag">${tg}</span>`).join('');
     });
-    
-    // Update other text elements
-    Object.keys(translations[currentLanguage]).forEach(key => {
-        document.querySelectorAll('*').forEach(element => {
-            if (element.children.length === 0 && element.textContent.trim() === key) {
-                element.textContent = translations[currentLanguage][key];
-            }
+
+    /* ---------- Toast ---------- */
+    const toast = $('#toast');
+    let toastTimer;
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    /* ---------- Copiar email ---------- */
+    const EMAIL = 'djtorrs8@gmail.com';
+    async function copyEmail() {
+        try {
+            await navigator.clipboard.writeText(EMAIL);
+            showToast(t('Correo copiado ✓', 'Email copied ✓'));
+        } catch {
+            location.href = 'mailto:' + EMAIL;
+        }
+    }
+    $('#copyEmail').addEventListener('click', copyEmail);
+
+    /* ---------- Descargar CV (imprimir a PDF) ---------- */
+    function downloadCV() {
+        $$('.reveal').forEach(el => el.classList.add('visible'));
+        showToast(t('Elige "Guardar como PDF"', 'Choose "Save as PDF"'));
+        setTimeout(() => print(), 400);
+    }
+    $('#printBtn').addEventListener('click', downloadCV);
+    const goTo = id => $('#' + id).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+
+    /* ---------- Brillo que sigue al mouse en tarjetas ---------- */
+    $$('.job-card, .skill-group, .edu').forEach(card => {
+        card.classList.add('glow');
+        card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
         });
     });
-    
-    // Restart typewriter animation for title
-    const titleElement = document.querySelector('.typewriter');
-    if (titleElement) {
-        titleElement.style.animation = 'none';
-        titleElement.offsetHeight; // Trigger reflow
-        titleElement.style.animation = 'typewriter 3s steps(30, end), blink-caret 0.75s step-end 6 3s, remove-caret 0s 7.5s forwards';
-    }
-}
 
-// Add event listener to language toggle button
-document.getElementById('languageToggle').addEventListener('click', toggleLanguage);
+    /* ---------- Foto con inclinación 3D ---------- */
+    const photo = $('.hero-photo');
+    if (!reduceMotion && matchMedia('(hover: hover)').matches) {
+        photo.addEventListener('pointermove', e => {
+            const r = photo.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+            photo.style.transform = `perspective(700px) rotateY(${x * 18}deg) rotateX(${-y * 18}deg) scale(1.03)`;
+        });
+        photo.addEventListener('pointerleave', () => { photo.style.transform = ''; });
+    }
+
+    /* ---------- Paleta de comandos (Ctrl + K) ---------- */
+    const palette = $('#palette'), palIn = $('#palIn'), palList = $('#palList');
+    let palItems = [], palSel = 0;
+    const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    function buildItems() {
+        const sec = (id, es, en, icon) => ({ label: t('Ir a ', 'Go to ') + t(es, en), icon, run: () => goTo(id) });
+        return [
+            sec('experiencia', 'Experiencia', 'Experience', 'fa-briefcase'),
+            sec('habilidades', 'Habilidades', 'Skills', 'fa-code'),
+            sec('educacion', 'Educación', 'Education', 'fa-graduation-cap'),
+            sec('contacto', 'Contacto', 'Contact', 'fa-paper-plane'),
+            { label: t('Cambiar tema claro/oscuro', 'Toggle light/dark theme'), icon: 'fa-circle-half-stroke', run: toggleTheme },
+            { label: t('Switch to English', 'Cambiar a español'), icon: 'fa-language', run: toggleLang },
+            { label: t('Copiar correo', 'Copy email'), icon: 'fa-copy', run: copyEmail },
+            { label: t('Descargar CV (PDF)', 'Download resume (PDF)'), icon: 'fa-file-arrow-down', run: downloadCV },
+            { label: 'GitHub', icon: 'fa-github', brand: true, run: () => open('https://github.com/DTorrs', '_blank', 'noopener') },
+            { label: 'WhatsApp', icon: 'fa-whatsapp', brand: true, run: () => open('https://wa.me/573184326655', '_blank', 'noopener') },
+        ];
+    }
+    function renderPalette() {
+        const q = norm(palIn.value.trim());
+        palItems = buildItems().filter(it => !q || q.split(/\s+/).every(w => norm(it.label).includes(w)));
+        palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
+        palList.innerHTML = palItems.length
+            ? palItems.map((it, i) => `<li role="option" data-i="${i}" class="${i === palSel ? 'sel' : ''}" aria-selected="${i === palSel}"><i class="fa-${it.brand ? 'brands' : 'solid'} ${it.icon}"></i>${esc(it.label)}</li>`).join('')
+            : `<li class="empty">${t('Sin resultados', 'No results')}</li>`;
+        const sel = $('.sel', palList);
+        if (sel) sel.scrollIntoView({ block: 'nearest' });
+    }
+    let lastFocus;
+    function openPalette() {
+        lastFocus = document.activeElement;
+        palette.hidden = false;
+        palIn.value = ''; palSel = 0;
+        palIn.placeholder = t('Busca una sección o acción…', 'Search a section or action…');
+        renderPalette();
+        requestAnimationFrame(() => { palette.classList.add('open'); palIn.focus(); });
+    }
+    function closePalette() {
+        palette.classList.remove('open');
+        palette.hidden = true;
+        if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+    function runPalette(i) {
+        const it = palItems[i];
+        if (!it) return;
+        closePalette();
+        it.run();
+    }
+    $('#paletteBtn').addEventListener('click', openPalette);
+    palIn.addEventListener('input', () => { palSel = 0; renderPalette(); });
+    palIn.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); palSel = (palSel + 1) % Math.max(1, palItems.length); renderPalette(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); palSel = (palSel - 1 + palItems.length) % Math.max(1, palItems.length); renderPalette(); }
+        else if (e.key === 'Enter') { e.preventDefault(); runPalette(palSel); }
+    });
+    palList.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) runPalette(+li.dataset.i); });
+    palList.addEventListener('pointermove', e => {
+        const li = e.target.closest('li[data-i]');
+        if (li && +li.dataset.i !== palSel) { palSel = +li.dataset.i; renderPalette(); }
+    });
+    palette.addEventListener('click', e => { if (e.target === palette) closePalette(); });
+    addEventListener('keydown', e => {
+        const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.hidden ? openPalette() : closePalette(); }
+        else if (e.key === 'Escape' && !palette.hidden) closePalette();
+        else if (e.key === '/' && !typing && palette.hidden) { e.preventDefault(); openPalette(); }
+    });
+
+    /* ---------- Cursor: punto + anillo con retraso ---------- */
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const dot = document.createElement('div'), ring = document.createElement('div');
+        dot.className = 'cursor-dot'; ring.className = 'cursor-ring';
+        document.body.append(dot, ring);
+        let mx = -100, my = -100, rx = mx, ry = my;
+        const hoverSel = 'a, button, [role="button"], .palette-list li[data-i], label, summary';
+        addEventListener('pointermove', e => {
+            mx = e.clientX; my = e.clientY;
+            dot.style.transform = `translate(${mx}px, ${my}px)`;
+            root.classList.add('has-cursor');
+            const h = !!e.target.closest(hoverSel);
+            ring.classList.toggle('hover', h); dot.classList.toggle('hover', h);
+        });
+        addEventListener('pointerdown', () => ring.classList.add('down'));
+        addEventListener('pointerup', () => ring.classList.remove('down'));
+        document.addEventListener('pointerleave', () => root.classList.remove('has-cursor'));
+        (function loop() {
+            const k = reduceMotion ? 1 : 0.18;
+            rx += (mx - rx) * k; ry += (my - ry) * k;
+            ring.style.transform = `translate(${rx}px, ${ry}px)`;
+            requestAnimationFrame(loop);
+        })();
+    }
+
+    $('#year').textContent = new Date().getFullYear();
+    applyLang();
+})();

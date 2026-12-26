@@ -3,141 +3,288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diego José Torres Rangel - Desarrollador Full Stack</title>
+    <title>Diego José Torres Rangel · Ingeniero de Desarrollo TI | Full Stack Developer</title>
+    <meta name="description" content="Ingeniero de Desarrollo TI y Full Stack Developer (Java/Spring Boot, Angular, Flutter, .NET, React, Node.js). E-commerce, pasarelas de pago, integraciones y apps móviles para clientes en Colombia, Australia, España y México.">
+    <meta property="og:title" content="Diego José Torres Rangel · Ingeniero de Desarrollo TI | Full Stack Developer">
+    <meta property="og:description" content="Java/Spring Boot · Angular · Flutter · .NET · React · Node.js · SQL Server · PostgreSQL">
+    <meta property="og:image" content="foto.jpg">
     <link rel="icon" type="image/jpeg" href="logo.jpg">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script>
+        // Aplica el tema antes de pintar para evitar parpadeo
+        (function () {
+            var t = localStorage.getItem('theme');
+            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
 </head>
 <body>
-    <!-- Cursor personalizado -->
-    <div class="cursor" id="cursor"></div>
+    <div class="progress" id="progress"></div>
 
-    <!-- Neural Network Background -->
-    <div class="neural-container" id="neural"></div>
-
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <!-- Language Toggle Button -->
-            <div class="language-toggle" id="languageToggle">
-                <i class="fas fa-globe"></i>
-                <span id="currentLang">ES</span>
+    <!-- NAV -->
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#inicio" class="brand">DT<span>.</span></a>
+            <nav class="nav-links" id="navLinks">
+                <a href="#experiencia" data-en="Experience">Experiencia</a>
+                <a href="#habilidades" data-en="Skills">Habilidades</a>
+                <a href="#educacion" data-en="Education">Educación</a>
+                <a href="#contacto" data-en="Contact">Contacto</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn kbd-btn" id="paletteBtn" aria-label="Paleta de comandos" title="Ctrl + K"><i class="fa-solid fa-magnifying-glass"></i><kbd>Ctrl K</kbd></button>
+                <button class="icon-btn" id="langToggle" aria-label="Cambiar idioma"><span id="langLabel">EN</span></button>
+                <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema"><i class="fa-solid fa-moon"></i></button>
+                <button class="icon-btn menu-btn" id="menuToggle" aria-label="Menú"><i class="fa-solid fa-bars"></i></button>
             </div>
-            
-            <img src="foto.jpg" alt="Diego José Torres Rangel" class="profile-photo hover-glow">
-            <h1 class="name">Diego José Torres Rangel</h1>
-            <h2 class="title typewriter" data-es="Desarrollador Full Stack Freelance" data-en="Full Stack Freelance Developer">Desarrollador Full Stack Freelance</h2>
-            <p class="education-info" data-es="Ingeniería de Sistemas - Universidad Pontificia Bolivariana (UPB)<br><small>Materias finalizadas - Pendiente de prácticas</small>" data-en="Systems Engineering - Universidad Pontificia Bolivariana (UPB)<br><small>Courses completed - Pending internship</small>">Ingeniería de Sistemas - Universidad Pontificia Bolivariana (UPB)<br><small>Materias finalizadas - Pendiente de prácticas</small></p>
-        </header>
+        </div>
+    </header>
 
-        <!-- Grid principal -->
-        <div class="main-grid">
-            <!-- Columna izquierda -->
-            <div class="left-column">
-                <!-- Información personal -->
-                <section class="section">
-                    <h3 class="section-title floating" data-es="Información Personal" data-en="Personal Information"><i class="fas fa-user"></i> Información Personal</h3>
-                    <div class="info-item hover-glow">
-                        <i class="fas fa-phone"></i>
-                        <span data-es="Teléfono:" data-en="Phone:"><strong>Teléfono:</strong> <span style="display: inline-block; width: 20px; height: 12px; background: linear-gradient(to bottom, #FCDC00 0%, #FCDC00 50%, #034694 50%, #034694 75%, #CE1126 75%); border: 1px solid #ccc; margin-right: 8px; vertical-align: middle;"></span>+57 3184326655</span>
-                    </div>
-                    <div class="info-item hover-glow">
-                        <i class="fas fa-envelope"></i>
-                        <span data-es="Email:" data-en="Email:"><strong>Email:</strong> djtorrs8@gmail.com</span>
-                    </div>
-                </section>
+    <main>
+        <!-- HERO -->
+        <section class="hero container" id="inicio">
+            <div class="hero-text reveal">
+                <span class="status"><span class="dot"></span><span data-en="Open to new opportunities · Remote / Hybrid">Abierto a nuevas oportunidades · Remoto / Híbrido</span></span>
+                <h1>Diego José <br>Torres Rangel</h1>
+                <p class="role">
+                    <span data-en="IT Development Engineer · Full Stack Developer">Ingeniero de Desarrollo TI · Full Stack Developer</span>
+                    <span class="role-sep">·</span>
+                    <span class="rotator" id="rotator">Java · Spring Boot</span>
+                </p>
+                <p class="summary" data-en="Systems and Computer Engineer and full stack developer with backend, frontend and mobile experience, building complete applications from design to production deployment. I currently work as an IT Development Engineer at AVSA S.A., using Java and Spring Boot, Angular and Flutter, with SQL Server and PostgreSQL. I work with scalable architectures, API design over REST, gRPC and SOAP, and payment and messaging integrations, both full-time and freelance.">
+                    Ingeniero de Sistemas e Informático y desarrollador full stack con experiencia en backend, frontend y desarrollo móvil, construyendo aplicaciones completas desde el diseño hasta el despliegue en producción. Actualmente me desempeño como Ingeniero de Desarrollo TI en AVSA S.A., trabajando con Java y Spring Boot, Angular y Flutter, y bases de datos SQL Server y PostgreSQL. Manejo arquitecturas escalables, diseño de APIs con REST, gRPC y SOAP, e integraciones de pagos y comunicaciones, tanto en roles full-time como en proyectos freelance.
+                </p>
+                <div class="cta">
+                    <a href="mailto:djtorrs8@gmail.com" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> <span data-en="Contact me">Contactar</span></a>
+                    <button class="btn btn-ghost" id="printBtn"><i class="fa-solid fa-file-arrow-down"></i> <span data-en="Download CV">Descargar CV</span></button>
+                    <a href="https://github.com/DTorrs" target="_blank" rel="noopener" class="btn btn-ghost" aria-label="GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+                <p class="location"><i class="fa-solid fa-location-dot"></i> Bucaramanga, Colombia</p>
+                <p class="print-only print-contact">djtorrs8@gmail.com · +57 318 432 6655 · github.com/DTorrs · diegotorres.online</p>
+            </div>
+            <div class="hero-photo reveal">
+                <div class="photo-ring">
+                    <img src="foto.jpg" alt="Diego José Torres Rangel" width="280" height="280">
+                </div>
+            </div>
+        </section>
 
-                <!-- Stack Tecnológico -->
-                <section class="section">
-                    <h3 class="section-title floating" data-es="Stack Tecnológico" data-en="Technology Stack"><i class="fas fa-code"></i> Stack Tecnológico</h3>
-                    <div class="tech-grid">
-                        <div class="tech-item hover-glow">
-                            <i class="fas fa-mobile-alt"></i>
-                            <span>Flutter</span>
-                        </div>
-                        <div class="tech-item hover-glow">
-                            <i class="fab fa-node-js"></i>
-                            <span>Node.js</span>
-                        </div>
-                        <div class="tech-item hover-glow">
-                            <i class="fab fa-js-square"></i>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="tech-item hover-glow">
-                            <i class="fab fa-js-square"></i>
-                            <span>TypeScript</span>
-                        </div>
-                        <div class="tech-item hover-glow">
-                            <i class="fab fa-python"></i>
-                            <span>Python</span>
-                        </div>
-                        <div class="tech-item hover-glow">
-                            <i class="fas fa-database"></i>
-                            <span>SQL</span>
-                        </div>
-                    </div>
-                </section>
+        <!-- EXPERIENCIA -->
+        <section class="container section" id="experiencia">
+            <div class="section-head reveal">
+                <p class="eyebrow">01</p>
+                <h2 data-en="Experience">Experiencia</h2>
             </div>
 
-            <!-- Columna derecha -->
-            <div class="right-column">
-                <!-- Experiencia laboral -->
-                <section class="section">
-                    <h3 class="section-title floating" data-es="Experiencia Laboral" data-en="Work Experience"><i class="fas fa-briefcase"></i> Experiencia Laboral</h3>
-
-                    <!-- PALI BUILDS -->
-                    <div class="experience-item hover-glow">
-                        <h4 class="company">PALI BUILDS</h4>
-                        <p class="position" data-es="Desarrollador Full Stack • Madrid, España" data-en="Full Stack Developer • Madrid, Spain">Desarrollador Full Stack • Madrid, España</p>
-                        <p class="description" data-es="Sistema web e-commerce completo con traductor automático, sistema multimoneda que detecta IP del usuario para mostrar precios en moneda local, módulo de administración para gestión de marcas, productos, categorías, usuarios y órdenes. Integración con servicio de correos Zoho, pasarela de pagos PayPal e implementación de chatbot con inteligencia artificial." data-en="Complete e-commerce web system with automatic translator, multi-currency system that detects user IP to show prices in local currency, administration module for managing brands, products, categories, users and orders. Integration with Zoho mail service, PayPal payment gateway and AI chatbot implementation.">
-                            Sistema web e-commerce completo con traductor automático, sistema multimoneda que detecta IP del usuario para mostrar precios en moneda local, módulo de administración para gestión de marcas, productos, categorías, usuarios y órdenes. Integración con servicio de correos Zoho, pasarela de pagos PayPal e implementación de chatbot con inteligencia artificial.
-                        </p>
-                        <a href="http://www.palibuilds.es" class="project-link" target="_blank" data-es="Sitio Web" data-en="Website">
-                            <i class="fas fa-globe"></i> Sitio Web
-                        </a>
-                        <a href="https://www.youtube.com/watch?v=7FMKMnI2mTU" class="project-link" target="_blank" data-es="Demo" data-en="Demo">
-                            <i class="fab fa-youtube"></i> Demo
-                        </a>
+            <ol class="timeline" id="timeline">
+                <!-- AVSA / MAC POLLO -->
+                <li class="job reveal" data-tags="Java,Spring Boot,Angular,Flutter,SQL Server,PostgreSQL">
+                    <div class="job-meta">
+                        <span class="job-date" data-en="Oct 2026 — Present">Oct 2026 — Actualidad</span>
+                        <span class="badge" data-en="Full-time">Contrato directo</span>
                     </div>
-
-                    <!-- BEAUTYÉ CO. -->
-                    <div class="experience-item hover-glow">
-                        <h4 class="company">BEAUTYÉ CO.</h4>
-                        <p class="position" data-es="Desarrollador Full Stack • Sidney, Australia" data-en="Full Stack Developer • Sidney, Australia">Desarrollador Full Stack • Sidney, Australia</p>
-                        <p class="description" data-es="Desarrollo de plataforma e-commerce especializada en skincare con funcionalidades avanzadas: sistema de traducción automática, detección de geolocalización para conversión de monedas, panel administrativo completo para gestión de productos y marcas, integración con Zoho Mail, procesamiento de pagos con PayPal y chatbot inteligente para atención al cliente." data-en="Development of e-commerce platform specialized in skincare with advanced functionalities: automatic translation system, geolocation detection for currency conversion, complete administrative panel for product and brand management, Zoho Mail integration, PayPal payment processing and intelligent chatbot for customer service.">
-                            Desarrollo de plataforma e-commerce especializada en skincare con funcionalidades avanzadas: sistema de traducción automática, detección de geolocalización para conversión de monedas, panel administrativo completo para gestión de productos y marcas, integración con Zoho Mail, procesamiento de pagos con PayPal y chatbot inteligente para atención al cliente.
-                        </p>
-                        <a href="http://www.beautyeglobalco.com" class="project-link" target="_blank" data-es="Sitio Web" data-en="Website">
-                            <i class="fas fa-globe"></i> Sitio Web
-                        </a>
+                    <div class="job-card">
+                        <h3>AVSA S.A. (Mac Pollo)</h3>
+                        <p class="job-role"><span data-en="IT Development Engineer">Ingeniero de Desarrollo TI</span> · <span data-en="Girón, Colombia">Girón, Colombia</span></p>
+                        <ul class="job-points">
+                            <li data-en="Develop in-house applications and software for Mac Pollo with <b>Java</b>, <b>Spring Boot</b>, <b>Angular</b> and <b>Flutter</b>, on <b>SQL Server</b> and <b>PostgreSQL</b> databases.">Desarrollo de aplicaciones y software propio de uso interno para Mac Pollo con <b>Java</b>, <b>Spring Boot</b>, <b>Angular</b> y <b>Flutter</b>, sobre bases de datos <b>SQL Server</b> y <b>PostgreSQL</b>.</li>
+                        </ul>
+                        <div class="tags"></div>
                     </div>
+                </li>
 
-                    <!-- APP REPARACIONES -->
-                    <div class="experience-item hover-glow">
-                        <h4 class="company">APP REPARACIONES</h4>
-                        <p class="position" data-es="Desarrollador Full Stack • Ciudad de México, México" data-en="Full Stack Developer • Mexico City, Mexico">Desarrollador Full Stack • Ciudad de México, México</p>
-                        <p class="description" data-es="Aplicación móvil innovadora para empresa de reparación de electrodomésticos. Sistema de encriptación de datos y comunicación via Twilio/WhatsApp sin exposición de números telefónicos. Gestión automatizada de servicios, asignación de técnicos, seguimiento fotográfico, generación de presupuestos y sistema de pagos por rendimiento (60%-80%). Incluye módulo administrativo completo con reportes detallados y automatización de mensajes." data-en="Innovative mobile application for appliance repair company. Data encryption system and communication via Twilio/WhatsApp without phone number exposure. Automated service management, technician assignment, photographic tracking, budget generation and performance-based payment system (60%-80%). Includes complete administrative module with detailed reports and message automation.">
-                            Aplicación móvil innovadora para empresa de reparación de electrodomésticos. Sistema de encriptación de datos y comunicación via Twilio/WhatsApp sin exposición de números telefónicos. Gestión automatizada de servicios, asignación de técnicos, seguimiento fotográfico, generación de presupuestos y sistema de pagos por rendimiento (60%-80%). Incluye módulo administrativo completo con reportes detallados y automatización de mensajes.
-                        </p>
-                        <a href="https://www.youtube.com/watch?v=JdXTzbcqt74" class="project-link" target="_blank" data-es="Demo" data-en="Demo">
-                            <i class="fab fa-youtube"></i> Demo
-                        </a>
+                <!-- CONTROL ONLINE -->
+                <li class="job reveal" data-tags=".NET,React,SQL Server,Oracle,Git">
+                    <div class="job-meta">
+                        <span class="job-date" data-en="Jul — Oct 2026">Jul — Oct 2026</span>
+                        <span class="badge" data-en="Full-time">Contrato directo</span>
                     </div>
+                    <div class="job-card">
+                        <h3>Control Online International</h3>
+                        <p class="job-role"><span data-en="Development Technician (Full Stack)">Técnico de Desarrollo (Full Stack)</span> · <span data-en="Software company · Colombia">Empresa de software · Colombia</span></p>
+                        <ul class="job-points">
+                            <li data-en="Built features end to end with <b>.NET</b> (ASP.NET Core) on the backend and <b>React</b> on the frontend, including REST APIs.">Desarrollé funcionalidades de punta a punta con <b>.NET</b> (ASP.NET Core) en backend y <b>React</b> en frontend, incluyendo APIs REST.</li>
+                            <li data-en="Designed a reusable <b>generic CRUD base</b> that standardizes how new modules and REST endpoints are created, reducing duplicated code.">Diseñé un <b>BaseCRUD genérico reutilizable</b> que estandariza la creación de módulos y endpoints REST, reduciendo código duplicado.</li>
+                            <li data-en="Modeled and optimized databases in <b>SQL Server</b> and <b>Oracle</b>: indexes, triggers and tuned queries.">Diseñé y optimicé bases de datos en <b>SQL Server</b> y <b>Oracle</b>: índices, triggers y consultas optimizadas.</li>
+                            <li data-en="Integrated backend services, with version control in <b>Git</b>.">Integré servicios backend, con control de versiones en <b>Git</b>.</li>
+                        </ul>
+                        <div class="tags"></div>
+                    </div>
+                </li>
 
-                    <!-- PROYECTO INTEGRADOR UPB -->
-                    <div class="experience-item hover-glow">
-                        <h4 class="company">PROYECTO INTEGRADOR UPB</h4>
-                        <p class="position" data-es="Desarrollador Full Stack • Bucaramanga, Santander" data-en="Full Stack Developer • Bucaramanga, Santander">Desarrollador Full Stack • Bucaramanga, Santander</p>
-                        <p class="description" data-es="Sistema integral de reportes y objetos perdidos para la Universidad Pontificia Bolivariana. Plataforma con geolocalización, subida de fotos, muro público interactivo, mapas dinámicos y sistema de priorización por votos. Módulo de objetos perdidos con sistema de contacto seguro y notificaciones automatizadas. Panel administrativo para directivos con métricas y control de estados desarrollado en Node.js, Flutter y MySQL." data-en="Comprehensive reports and lost objects system for Universidad Pontificia Bolivariana. Platform with geolocation, photo upload, interactive public wall, dynamic maps and vote-based prioritization system. Lost objects module with secure contact system and automated notifications. Administrative panel for executives with metrics and status control developed in Node.js, Flutter and MySQL.">
-                            Sistema integral de reportes y objetos perdidos para la Universidad Pontificia Bolivariana. Plataforma con geolocalización, subida de fotos, muro público interactivo, mapas dinámicos y sistema de priorización por votos. Módulo de objetos perdidos con sistema de contacto seguro y notificaciones automatizadas. Panel administrativo para directivos con métricas y control de estados desarrollado en Node.js, Flutter y MySQL.
-                        </p>
-                        <a href="https://www.youtube.com/watch?v=kwDvKTRsOYI" class="project-link" target="_blank" data-es="Demo" data-en="Demo">
-                            <i class="fab fa-youtube"></i> Demo
-                        </a>
+                <!-- BEAUTYÉ -->
+                <li class="job reveal" data-tags="PayPal,Zoho Mail,IA">
+                    <div class="job-meta">
+                        <span class="job-date" data-en="Oct — Dec 2025">Oct — Dic 2025</span>
+                        <span class="badge">Freelance</span>
                     </div>
-                </section>
+                    <div class="job-card">
+                        <h3>Beautyé Co.</h3>
+                        <p class="job-role"><span data-en="Full Stack Developer">Desarrollador Full Stack</span> · <span data-en="Skincare e-commerce · Sydney, Australia">E-commerce skincare · Sídney, Australia</span></p>
+                        <ul class="job-points">
+                            <li data-en="Built the complete e-commerce platform, live in production, from catalog to checkout.">Construí la plataforma e-commerce completa, en producción, desde el catálogo hasta el checkout.</li>
+                            <li data-en="<b>Multi-currency</b> pricing based on the visitor's IP and an automatic <b>multi-language</b> translator for international customers.">Precios <b>multimoneda</b> según la IP del visitante y traductor <b>multilenguaje</b> automático para clientes internacionales.</li>
+                            <li data-en="Admin panel to manage brands, products, categories, users and orders.">Panel administrativo para gestionar marcas, productos, categorías, usuarios y órdenes.</li>
+                            <li data-en="Integrated <b>PayPal</b>, <b>Zoho Mail</b> and an <b>AI chatbot</b> for customer support.">Integré <b>PayPal</b>, <b>Zoho Mail</b> y un <b>chatbot con IA</b> para atención al cliente.</li>
+                        </ul>
+                        <div class="tags"></div>
+                        <div class="links">
+                            <a href="https://www.beautyeglobalco.com" target="_blank" rel="noopener" class="link"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-en="Live site">Sitio en vivo</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- PALI BUILDS -->
+                <li class="job reveal" data-tags="PayPal,Zoho Mail">
+                    <div class="job-meta">
+                        <span class="job-date" data-en="Aug — Oct 2025">Ago — Oct 2025</span>
+                        <span class="badge">Freelance</span>
+                    </div>
+                    <div class="job-card">
+                        <h3>Pali Builds</h3>
+                        <p class="job-role"><span data-en="Full Stack Developer">Desarrollador Full Stack</span> · <span data-en="Construction e-commerce · Madrid, Spain">E-commerce construcción · Madrid, España</span></p>
+                        <ul class="job-points">
+                            <li data-en="Developed an e-commerce platform for construction products.">Desarrollé una plataforma de comercio electrónico para productos del sector obras.</li>
+                            <li data-en="Adapted it for international buyers with automatic translation and multi-currency support.">La adapté para compradores internacionales con traducción automática y soporte multimoneda.</li>
+                            <li data-en="Customized the admin module to match the company's sales processes; integrated <b>PayPal</b> and <b>Zoho Mail</b>.">Personalicé el módulo administrativo según los procesos comerciales de la empresa; integré <b>PayPal</b> y <b>Zoho Mail</b>.</li>
+                        </ul>
+                        <div class="tags"></div>
+                        <div class="links">
+                            <a href="https://www.youtube.com/watch?v=7FMKMnI2mTU" target="_blank" rel="noopener" class="link"><i class="fa-brands fa-youtube"></i> <span data-en="Watch demo">Ver demo</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- SERVITEC -->
+                <li class="job reveal" data-tags="Flutter,Node.js,MySQL,Twilio,WhatsApp">
+                    <div class="job-meta">
+                        <span class="job-date" data-en="May — Aug 2025">May — Ago 2025</span>
+                        <span class="badge">Freelance</span>
+                    </div>
+                    <div class="job-card">
+                        <h3>Servitec</h3>
+                        <p class="job-role"><span data-en="Full Stack Developer">Desarrollador Full Stack</span> · <span data-en="Appliance repair · Mexico City, Mexico">Reparación de electrodomésticos · CDMX, México</span></p>
+                        <ul class="job-points">
+                            <li data-en="Built the mobile app and backend (<b>Flutter</b>, <b>Node.js</b>, <b>MySQL</b>) that runs the company's full service operation.">Construí la app móvil y el backend (<b>Flutter</b>, <b>Node.js</b>, <b>MySQL</b>) que maneja toda la operación de servicios de la empresa.</li>
+                            <li data-en="Customer–technician communication over <b>WhatsApp via Twilio</b> without exposing anyone's phone number.">Comunicación cliente–técnico por <b>WhatsApp vía Twilio</b> sin exponer los números de nadie.</li>
+                            <li data-en="Technician assignment, quotes, photo evidence, warranties and reports in an admin panel.">Asignación de técnicos, presupuestos, evidencias fotográficas, garantías y reportes en un panel administrativo.</li>
+                            <li data-en="<b>Automatic payout calculation</b> based on technician performance, replacing manual settlement, plus automated WhatsApp reminders."><b>Cálculo automático de pagos</b> según el rendimiento de cada técnico, reemplazando la liquidación manual, y recordatorios automáticos por WhatsApp.</li>
+                        </ul>
+                        <div class="tags"></div>
+                        <div class="links">
+                            <a href="https://www.youtube.com/watch?v=JdXTzbcqt74" target="_blank" rel="noopener" class="link"><i class="fa-brands fa-youtube"></i> <span data-en="Watch demo">Ver demo</span></a>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- UPB -->
+                <li class="job reveal" data-tags="Flutter,Node.js,MySQL">
+                    <div class="job-meta">
+                        <span class="job-date" data-en="Feb — May 2025">Feb — May 2025</span>
+                        <span class="badge badge-muted" data-en="Academic project">Proyecto académico</span>
+                    </div>
+                    <div class="job-card">
+                        <h3 data-en="UPB Capstone Project">Proyecto Integrador UPB</h3>
+                        <p class="job-role"><span data-en="Full Stack Developer">Desarrollador Full Stack</span> · Universidad Pontificia Bolivariana · Bucaramanga</p>
+                        <ul class="job-points">
+                            <li data-en="Campus app for infrastructure incident reports and lost &amp; found, with location, photos and an interactive map.">App para reportar incidencias de infraestructura y objetos perdidos en el campus, con ubicación, fotos y mapa interactivo.</li>
+                            <li data-en="Public wall with vote-based prioritization, notifications and an admin dashboard with metrics.">Muro público con priorización por votos, notificaciones y panel administrativo con métricas.</li>
+                        </ul>
+                        <div class="tags"></div>
+                        <div class="links">
+                            <a href="https://www.youtube.com/watch?v=kwDvKTRsOYI" target="_blank" rel="noopener" class="link"><i class="fa-brands fa-youtube"></i> <span data-en="Watch demo">Ver demo</span></a>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- HABILIDADES -->
+        <section class="container section" id="habilidades">
+            <div class="section-head reveal">
+                <p class="eyebrow">02</p>
+                <h2 data-en="Skills">Habilidades</h2>
             </div>
+            <div class="skills">
+                <div class="skill-group reveal">
+                    <h3><i class="fa-solid fa-server"></i> Backend</h3>
+                    <div class="chips"><span>Java</span><span>Spring Boot</span><span>C#</span><span>ASP.NET Core</span><span>Entity Framework</span><span>Node.js</span><span>REST</span><span>SOAP</span><span>gRPC</span><span>JWT</span></div>
+                </div>
+                <div class="skill-group reveal">
+                    <h3><i class="fa-solid fa-display"></i> <span data-en="Frontend &amp; Mobile">Frontend y Móvil</span></h3>
+                    <div class="chips"><span>Angular</span><span>React</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Flutter</span></div>
+                </div>
+                <div class="skill-group reveal">
+                    <h3><i class="fa-solid fa-database"></i> <span data-en="Databases">Bases de datos</span></h3>
+                    <div class="chips"><span>SQL Server</span><span>PostgreSQL</span><span>Oracle</span><span>MySQL</span></div>
+                </div>
+                <div class="skill-group reveal">
+                    <h3><i class="fa-solid fa-cloud"></i> Cloud &amp; DevOps</h3>
+                    <div class="chips"><span data-en="VPS deployment">Despliegue en VPS</span><span>Linux</span><span>Nginx</span><span>PM2</span><span>SSH</span><span>SSL/TLS</span><span data-en="Domain setup">Configuración de dominios</span><span>Git</span><span>Azure DevOps</span></div>
+                </div>
+                <div class="skill-group reveal">
+                    <h3><i class="fa-solid fa-plug"></i> <span data-en="Integrations">Integraciones</span></h3>
+                    <div class="chips"><span>PayPal</span><span>Stripe</span><span>Mercado Pago</span><span>Twilio / WhatsApp</span><span>Zoho Mail</span><span data-en="AI chatbots">Chatbots IA</span></div>
+                </div>
+                <div class="skill-group reveal">
+                    <h3><i class="fa-solid fa-language"></i> <span data-en="Languages">Idiomas</span></h3>
+                    <div class="chips"><span data-en="Spanish — native">Español — nativo</span><span data-en="English — technical reading &amp; comprehension">Inglés — lectura y comprensión técnica</span></div>
+                </div>
+                <div class="skill-group reveal">
+                    <h3><i class="fa-solid fa-people-group"></i> <span data-en="Methodologies &amp; concepts">Metodologías y conceptos</span></h3>
+                    <div class="chips"><span>Scrum</span><span data-en="OOP">POO</span><span data-en="Layered architecture">Arquitectura por capas</span><span>REST APIs</span><span>SQL</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCACIÓN -->
+        <section class="container section" id="educacion">
+            <div class="section-head reveal">
+                <p class="eyebrow">03</p>
+                <h2 data-en="Education">Educación</h2>
+            </div>
+            <div class="edu reveal">
+                <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div>
+                    <h3 data-en="Systems and Computer Engineering">Ingeniería de Sistemas e Informática</h3>
+                    <p>Universidad Pontificia Bolivariana (UPB) · Bucaramanga</p>
+                    <p class="muted" data-en="2022 — 2026 · Graduated November 2026">2022 — 2026 · Graduado en noviembre de 2026</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section class="container section" id="contacto">
+            <div class="contact reveal">
+                <h2 data-en="Let's build something together">Construyamos algo juntos</h2>
+                <p data-en="I'm looking for a product team — ideally a startup — where I can ship fast and own features end to end.">Busco un equipo de producto —idealmente una startup— donde pueda entregar rápido y ser dueño de funcionalidades de punta a punta.</p>
+                <div class="contact-actions">
+                    <button class="btn btn-primary" id="copyEmail"><i class="fa-regular fa-copy"></i> djtorrs8@gmail.com</button>
+                    <a class="btn btn-ghost" href="https://wa.me/573184326655" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    <a class="btn btn-ghost" href="https://github.com/DTorrs" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer container">
+        <p>© <span id="year"></span> Diego José Torres Rangel</p>
+        <a href="#inicio" class="to-top" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></a>
+    </footer>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- PALETA DE COMANDOS -->
+    <div class="palette" id="palette" hidden>
+        <div class="palette-box" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+            <div class="palette-search"><i class="fa-solid fa-magnifying-glass"></i><input id="palIn" type="text" autocomplete="off" spellcheck="false"></div>
+            <ul class="palette-list" id="palList" role="listbox"></ul>
+            <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> <span data-en="navigate">navegar</span> · <kbd>Enter</kbd> <span data-en="run">ejecutar</span> · <kbd>Esc</kbd> <span data-en="close">cerrar</span></p>
         </div>
     </div>
 
