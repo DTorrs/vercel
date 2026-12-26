@@ -18,7 +18,7 @@
         // Aplica el tema antes de pintar para evitar parpadeo
         (function () {
             var t = localStorage.getItem('theme');
-            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            if (!t) t = 'light'; // modo claro por defecto
             document.documentElement.setAttribute('data-theme', t);
         })();
     </script>
@@ -39,7 +39,7 @@
             <div class="nav-actions">
                 <button class="icon-btn kbd-btn" id="paletteBtn" aria-label="Paleta de comandos" title="Ctrl + K"><i class="fa-solid fa-magnifying-glass"></i><kbd>Ctrl K</kbd></button>
                 <button class="icon-btn" id="langToggle" aria-label="Cambiar idioma"><span id="langLabel">EN</span></button>
-                <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema"><i class="fa-solid fa-moon"></i></button>
+                <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema"></button>
                 <button class="icon-btn menu-btn" id="menuToggle" aria-label="Menú"><i class="fa-solid fa-bars"></i></button>
             </div>
         </div>
@@ -53,14 +53,13 @@
                 <h1>Diego José <br>Torres Rangel</h1>
                 <p class="role">
                     <span data-en="IT Development Engineer · Full Stack Developer">Ingeniero de Desarrollo TI · Full Stack Developer</span>
-                    <span class="role-sep">·</span>
-                    <span class="rotator" id="rotator">Java · Spring Boot</span>
+                    <span class="rotator" id="rotator">Java + Spring Boot</span>
                 </p>
                 <p class="summary" data-en="Systems and Computer Engineer and full stack developer with backend, frontend and mobile experience, building complete applications from design to production deployment. I currently work as an IT Development Engineer at AVSA S.A., using Java and Spring Boot, Angular and Flutter, with SQL Server and PostgreSQL. I work with scalable architectures, API design over REST, gRPC and SOAP, and payment and messaging integrations, both full-time and freelance.">
                     Ingeniero de Sistemas e Informático y desarrollador full stack con experiencia en backend, frontend y desarrollo móvil, construyendo aplicaciones completas desde el diseño hasta el despliegue en producción. Actualmente me desempeño como Ingeniero de Desarrollo TI en AVSA S.A., trabajando con Java y Spring Boot, Angular y Flutter, y bases de datos SQL Server y PostgreSQL. Manejo arquitecturas escalables, diseño de APIs con REST, gRPC y SOAP, e integraciones de pagos y comunicaciones, tanto en roles full-time como en proyectos freelance.
                 </p>
                 <div class="cta">
-                    <a href="mailto:djtorrs8@gmail.com" class="btn btn-primary"><i class="fa-solid fa-envelope"></i> <span data-en="Contact me">Contactar</span></a>
+                    <a href="mailto:djtorrs8@gmail.com" class="btn btn-primary" id="contactBtn"><i class="fa-solid fa-envelope"></i> <span data-en="Contact me">Contactar</span></a>
                     <button class="btn btn-ghost" id="printBtn"><i class="fa-solid fa-file-arrow-down"></i> <span data-en="Download CV">Descargar CV</span></button>
                     <a href="https://github.com/DTorrs" target="_blank" rel="noopener" class="btn btn-ghost" aria-label="GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
                 </div>
@@ -101,7 +100,7 @@
                 <!-- CONTROL ONLINE -->
                 <li class="job reveal" data-tags=".NET,React,SQL Server,Oracle,Git">
                     <div class="job-meta">
-                        <span class="job-date" data-en="Jul — Oct 2026">Jul — Oct 2026</span>
+                        <span class="job-date" data-en="Jan — Oct 2026">Ene — Oct 2026</span>
                         <span class="badge" data-en="Full-time">Contrato directo</span>
                     </div>
                     <div class="job-card">
@@ -262,7 +261,7 @@
         <section class="container section" id="contacto">
             <div class="contact reveal">
                 <h2 data-en="Let's build something together">Construyamos algo juntos</h2>
-                <p data-en="I'm looking for a product team — ideally a startup — where I can ship fast and own features end to end.">Busco un equipo de producto —idealmente una startup— donde pueda entregar rápido y ser dueño de funcionalidades de punta a punta.</p>
+                <p data-en="I'm looking for a product team — ideally a startup — where I can contribute from day one. I'm highly productive, I like working efficiently and delivering value early.">Busco un equipo de producto —idealmente una startup— donde pueda aportar desde el primer día. Soy muy productivo, me gusta trabajar de forma eficiente y entregar valor desde temprano.</p>
                 <div class="contact-actions">
                     <button class="btn btn-primary" id="copyEmail"><i class="fa-regular fa-copy"></i> djtorrs8@gmail.com</button>
                     <a class="btn btn-ghost" href="https://wa.me/573184326655" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>

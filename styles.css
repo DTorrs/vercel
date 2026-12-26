@@ -127,11 +127,12 @@ b { font-weight: 600; color: var(--text); }
     margin: 20px 0 14px;
 }
 
-.role { font-size: 1.2rem; font-weight: 600; color: var(--text-2); display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.role { font-size: 1.2rem; font-weight: 600; color: var(--text-2); display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .role-sep { color: var(--muted); }
 .rotator {
-    font-family: 'JetBrains Mono', monospace; color: var(--accent);
-    display: inline-block; min-width: 9ch;
+    font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: .95rem;
+    display: inline-block; padding: 3px 12px; border-radius: 8px;
+    background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     transition: opacity .3s ease, transform .3s ease;
 }
 .rotator.out { opacity: 0; transform: translateY(-6px); }
@@ -300,8 +301,11 @@ b { font-weight: 600; color: var(--text); }
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 32px; }
-    .hero-photo { order: -1; justify-content: flex-start; }
+    /* Celular: primero "Abierto a oportunidades", luego la foto centrada, luego el resto */
+    .hero { display: flex; flex-direction: column; padding-top: 32px; gap: 0; }
+    .hero-text { display: contents; }
+    .status { order: -2; align-self: center; }
+    .hero-photo { order: -1; justify-content: center; margin-top: 22px; }
     .photo-ring { width: 140px; }
     .skills { grid-template-columns: 1fr; }
 
@@ -404,18 +408,20 @@ b { font-weight: 600; color: var(--text); }
 /* ============ CURSOR: punto + anillo (solo con mouse) ============ */
 .cursor-dot, .cursor-ring {
     position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
-    border-radius: 50%; mix-blend-mode: difference; opacity: 0;
-    transition: opacity .2s ease;
+    border-radius: 50%; opacity: 0; transition: opacity .2s ease;
 }
-.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; }
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--text); }
 .cursor-ring {
-    width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1.5px solid #fff;
-    transition: opacity .2s ease, width .25s ease, height .25s ease, margin .25s ease, background .25s ease;
+    width: 34px; height: 34px; margin: -17px 0 0 -17px;
+    border: 1.5px solid color-mix(in srgb, var(--text) 55%, transparent);
+    transition: opacity .2s ease, width .25s ease, height .25s ease, margin .25s ease, background .25s ease, border-color .25s ease;
 }
 .has-cursor .cursor-dot, .has-cursor .cursor-ring { opacity: 1; }
 .has-cursor, .has-cursor * { cursor: none !important; }
 .has-cursor input, .has-cursor textarea { cursor: text !important; }
-.cursor-ring.hover { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: #fff; }
-.cursor-dot.hover { opacity: 0 !important; }
+.cursor-ring.hover {
+    width: 50px; height: 50px; margin: -25px 0 0 -25px;
+    border-color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent);
+}
 .cursor-ring.down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
 @media print { .cursor-dot, .cursor-ring { display: none; } }
