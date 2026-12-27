@@ -58,15 +58,32 @@
     /* ---------- Sección activa en el nav ---------- */
     const navMap = new Map($$('a', links).map(a => [a.getAttribute('href').slice(1), a]));
     const navSections = $$('main section[id]');
+    let navLock = null; // sección elegida con clic: se respeta hasta que el usuario haga scroll
+    function setActiveNav(id) {
+        navMap.forEach(a => a.classList.remove('active'));
+        const a = navMap.get(id);
+        if (a) a.classList.add('active');
+    }
+    function lockNav(id) { navLock = id; setActiveNav(id); }
+    navMap.forEach((a, id) => a.addEventListener('click', () => lockNav(id)));
+    // Otros enlaces internos (logo, volver arriba) quitan el bloqueo
+    document.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (a && !a.closest('#navLinks')) navLock = null;
+    });
+    ['wheel', 'touchstart', 'keydown'].forEach(ev =>
+        addEventListener(ev, e => {
+            if (ev === 'keydown' && !['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) return;
+            navLock = null;
+        }, { passive: true }));
     function updateActiveNav() {
+        if (navLock) return setActiveNav(navLock);
         const h = document.documentElement;
         const atBottom = h.scrollTop + h.clientHeight >= h.scrollHeight - 4;
         let current = null;
         if (atBottom) current = navSections[navSections.length - 1];
         else navSections.forEach(sec => { if (sec.getBoundingClientRect().top <= h.clientHeight * 0.4) current = sec; });
-        navMap.forEach(a => a.classList.remove('active'));
-        const a = current && navMap.get(current.id);
-        if (a) a.classList.add('active');
+        setActiveNav(current && current.id);
     }
     addEventListener('scroll', updateActiveNav, { passive: true });
     addEventListener('resize', updateActiveNav);
@@ -140,7 +157,7 @@
         setTimeout(() => print(), 400);
     }
     $('#printBtn').addEventListener('click', downloadCV);
-    const goTo = id => $('#' + id).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    const goTo = id => { lockNav(id); $('#' + id).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); };
 
     /* ---------- Brillo que sigue al mouse en tarjetas ---------- */
     $$('.job-card, .skill-group, .edu').forEach(card => {
