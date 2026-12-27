@@ -441,3 +441,18 @@ b { font-weight: 600; color: var(--text); }
 .cursor-dot.hover { background: #94a3b8; }
 .cursor-ring.down { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
 @media print { .cursor-dot, .cursor-ring { display: none; } }
+
+/* ============ PRINT: arreglo Safari iOS (secciones negras al guardar PDF) ============ */
+@media print {
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    *, *::before, *::after {
+        transition: none !important; animation: none !important;
+        will-change: auto !important; filter: none !important;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        box-shadow: none !important; background-image: none !important;
+    }
+    html, body, main, .section, .hero, .xp, .timeline, .job, .job-card, .skills, .skill-group, .edu {
+        background: #fff !important; color: #000;
+    }
+    .reveal, .job, .job-card, .skill-group, .hero-photo { opacity: 1 !important; transform: none !important; }
+}
