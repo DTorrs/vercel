@@ -232,6 +232,7 @@
         it.run();
     }
     $('#paletteBtn').addEventListener('click', openPalette);
+    $('#palClose').addEventListener('click', closePalette);
     palIn.addEventListener('input', () => { palSel = 0; renderPalette(); });
     palIn.addEventListener('keydown', e => {
         if (e.key === 'ArrowDown') { e.preventDefault(); palSel = (palSel + 1) % Math.max(1, palItems.length); renderPalette(); }

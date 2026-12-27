@@ -401,6 +401,12 @@ b { font-weight: 600; color: var(--text); }
 }
 .palette.open .palette-box { transform: none; }
 .palette-search { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border); color: var(--muted); }
+.palette-close {
+    width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+    display: grid; place-items: center; color: var(--muted); font-size: 1.05rem;
+    transition: background .2s, color .2s;
+}
+.palette-close:hover { background: var(--surface-2); color: var(--text); }
 .palette-search input { flex: 1; border: none; outline: none; background: none; font: inherit; font-size: 1rem; color: var(--text); }
 .palette-list { list-style: none; max-height: 340px; overflow-y: auto; padding: 6px; }
 .palette-list li {
